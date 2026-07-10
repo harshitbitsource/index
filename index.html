@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Do you love me? 🐼💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600&display=swap');
+
+  :root{
+    --blush: #ffd6e0;
+    --rose: #ff8fab;
+    --deep: #e64980;
+    --cream: #fff5f7;
+    --panda-black: #2b2b2b;
+    --gold: #ffd166;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0; height:100%;
+    font-family:'Quicksand', sans-serif;
+    background: linear-gradient(160deg, var(--cream) 0%, var(--blush) 55%, #ffc2d1 100%);
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* floating hearts background */
+  .heart-field{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+  }
+  .bg-heart{
+    position:absolute;
+    bottom:-10%;
+    font-size:22px;
+    opacity:0.55;
+    animation: floatUp linear infinite;
+    color: var(--rose);
+    filter: drop-shadow(0 0 6px rgba(255,143,171,0.4));
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.6; }
+    90%{ opacity:0.5; }
+    100%{ transform: translateY(-115vh) rotate(25deg); opacity:0; }
+  }
+
+  .stage{
+    position:relative;
+    z-index:2;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 24px;
+  }
+
+  .panda-wrap{
+    width:150px;
+    margin-bottom: 6px;
+    animation: sway 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.12));
+  }
+  @keyframes sway{
+    0%,100%{ transform: rotate(-3deg); }
+    50%{ transform: rotate(3deg); }
+  }
+
+  h1{
+    font-family:'Fredoka', sans-serif;
+    font-size: clamp(28px, 6vw, 46px);
+    color: var(--deep);
+    margin: 6px 0 30px;
+    text-shadow: 0 2px 0 rgba(255,255,255,0.7);
+    transition: transform 0.25s ease;
+  }
+  h1.pulse{ animation: pulse 0.4s ease; }
+  @keyframes pulse{
+    0%{ transform: scale(1); }
+    50%{ transform: scale(1.08); }
+    100%{ transform: scale(1); }
+  }
+
+  .btn-row{
+    display:flex;
+    gap: 22px;
+    position:relative;
+    height: 90px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap: wrap;
+  }
+
+  button{
+    font-family:'Fredoka', sans-serif;
+    font-size: 18px;
+    border:none;
+    border-radius: 40px;
+    padding: 16px 34px;
+    cursor:pointer;
+    box-shadow: 0 8px 18px rgba(230, 73, 128, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  button:focus-visible{
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+  button:active{ transform: scale(0.95); }
+
+  #yesBtn{
+    background: linear-gradient(135deg, var(--rose), var(--deep));
+    color:#fff;
+    transition: transform 0.2s ease, font-size 0.2s ease, padding 0.2s ease, box-shadow 0.2s ease;
+  }
+  #yesBtn:hover{ transform: translateY(-2px) scale(1.03); }
+
+  #noBtn{
+    background: #fff;
+    color: var(--deep);
+    border: 2px solid var(--rose);
+    position: relative;
+  }
+
+  .hint{
+    margin-top: 22px;
+    font-size: 14px;
+    color: #a64d68;
+    opacity: 0.75;
+    min-height: 18px;
+  }
+
+  /* final celebration overlay */
+  .finale{
+    position:fixed; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at 50% 40%, #fff0f5 0%, #ffb3c6 60%, #ff8fab 100%);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.6s ease;
+    z-index: 10;
+    flex-direction: column;
+    text-align:center;
+  }
+  .finale.show{
+    opacity:1;
+    pointer-events:all;
+  }
+  .finale h2{
+    font-family:'Fredoka', sans-serif;
+    color: var(--deep);
+    font-size: clamp(32px, 8vw, 64px);
+    margin:0;
+    text-shadow: 0 3px 0 rgba(255,255,255,0.8);
+    animation: popIn 0.6s cubic-bezier(.26,1.4,.4,1);
+  }
+  .finale p{
+    font-family:'Quicksand', sans-serif;
+    color:#8a2f52;
+    font-size: 18px;
+    margin-top:10px;
+    max-width: 320px;
+  }
+  @keyframes popIn{
+    0%{ transform: scale(0.3); opacity:0; }
+    70%{ transform: scale(1.12); opacity:1; }
+    100%{ transform: scale(1); }
+  }
+
+  .finale-panda{
+    width: 130px;
+    margin-top: 18px;
+    animation: bounce 1s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-14px); }
+  }
+
+  .confetti-piece{
+    position:absolute;
+    top:-5%;
+    width:10px; height:14px;
+    opacity:0.9;
+    animation: fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(400deg); opacity:0.2; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-heart, .panda-wrap, .finale-panda, h1.pulse{ animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="heart-field" id="heartField"></div>
+
+<div class="stage">
+  <div class="panda-wrap">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- ears -->
+      <circle cx="42" cy="42" r="26" fill="#2b2b2b"/>
+      <circle cx="158" cy="42" r="26" fill="#2b2b2b"/>
+      <!-- head -->
+      <circle cx="100" cy="105" r="78" fill="#ffffff" stroke="#2b2b2b" stroke-width="3"/>
+      <!-- eye patches -->
+      <ellipse cx="68" cy="100" rx="24" ry="30" fill="#2b2b2b" transform="rotate(-12 68 100)"/>
+      <ellipse cx="132" cy="100" rx="24" ry="30" fill="#2b2b2b" transform="rotate(12 132 100)"/>
+      <!-- eyes -->
+      <circle cx="70" cy="104" r="6" fill="#fff"/>
+      <circle cx="130" cy="104" r="6" fill="#fff"/>
+      <circle cx="71" cy="105" r="3" fill="#2b2b2b"/>
+      <circle cx="129" cy="105" r="3" fill="#2b2b2b"/>
+      <!-- nose -->
+      <ellipse cx="100" cy="128" rx="9" ry="7" fill="#2b2b2b"/>
+      <!-- mouth -->
+      <path d="M100 135 Q100 148 86 150" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M100 135 Q100 148 114 150" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- blush -->
+      <ellipse cx="55" cy="128" rx="10" ry="6" fill="#ff9fb8" opacity="0.7"/>
+      <ellipse cx="145" cy="128" rx="10" ry="6" fill="#ff9fb8" opacity="0.7"/>
+      <!-- heart in paws -->
+      <path d="M100 175 c-10-10 -26-8 -26 4 c0 10 26 24 26 24 s26-14 26-24 c0-12 -16-14 -26-4z" fill="#ff4d6d"/>
+    </svg>
+  </div>
+
+  <h1 id="question">Do you love me?</h1>
+
+  <div class="btn-row">
+    <button id="yesBtn" onclick="sayYes()">Yes</button>
+    <button id="noBtn" onclick="sayNo()">No</button>
+  </div>
+
+  <div class="hint" id="hint">psst... the panda is watching 👀</div>
+</div>
+
+<div class="finale" id="finale">
+  <h2>Never doubted you 💕</h2>
+  <svg class="finale-panda" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="42" cy="42" r="26" fill="#2b2b2b"/>
+    <circle cx="158" cy="42" r="26" fill="#2b2b2b"/>
+    <circle cx="100" cy="105" r="78" fill="#ffffff" stroke="#2b2b2b" stroke-width="3"/>
+    <ellipse cx="68" cy="100" rx="24" ry="30" fill="#2b2b2b" transform="rotate(-12 68 100)"/>
+    <ellipse cx="132" cy="100" rx="24" ry="30" fill="#2b2b2b" transform="rotate(12 132 100)"/>
+    <path d="M60 96 Q68 88 76 96" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M124 96 Q132 88 140 96" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="100" cy="128" rx="9" ry="7" fill="#2b2b2b"/>
+    <path d="M85 138 Q100 155 115 138" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="55" cy="128" rx="10" ry="6" fill="#ff9fb8" opacity="0.8"/>
+    <ellipse cx="145" cy="128" rx="10" ry="6" fill="#ff9fb8" opacity="0.8"/>
+  </svg>
+  <p>Thanks for humoring the panda. Happy Valentine's, always. 🐼🌹</p>
+</div>
+
+<script>
+  // floating background hearts
+  const field = document.getElementById('heartField');
+  const symbols = ['💗','💕','🩷','💞'];
+  for(let i=0;i<22;i++){
+    const h = document.createElement('div');
+    h.className = 'bg-heart';
+    h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (16 + Math.random()*20) + 'px';
+    h.style.animationDuration = (7 + Math.random()*8) + 's';
+    h.style.animationDelay = (Math.random()*8) + 's';
+    field.appendChild(h);
+  }
+
+  const question = document.getElementById('question');
+  const hint = document.getElementById('hint');
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const finale = document.getElementById('finale');
+
+  const stages = [
+    { q: "Do you love me?", hint: "psst... the panda is watching 👀" },
+    { q: "Are you sure?", hint: "think carefully now..." },
+    { q: "Pretty please? 🥺", hint: "the panda is doing the eyes" },
+    { q: "Really, really sure?", hint: "the panda held its breath" },
+    { q: "The panda is crying now 🥹", hint: "look what you did" },
+    { q: "Just once? For the panda?", hint: "it's holding out a tiny heart" },
+    { q: "Okay but truly, deep down?", hint: "no judgement, just love" },
+    { q: "This is the panda's last bamboo 🎋", hint: "don't let it go to waste" },
+    { q: "Fine. Last chance ever 👉👈", hint: "the suspense is killing the panda" },
+    { q: "...still no?? 😭", hint: "the panda has accepted its fate" }
+  ];
+  let stage = 0;
+
+  function pulseText(){
+    question.classList.remove('pulse');
+    void question.offsetWidth; // reflow to restart animation
+    question.classList.add('pulse');
+  }
+
+  function growYes(){
+    const scale = Math.min(1 + stage * 0.14, 2.1);
+    yesBtn.style.transform = `scale(${scale})`;
+    yesBtn.style.fontSize = Math.min(18 + stage * 2.5, 40) + 'px';
+    yesBtn.style.padding = `${Math.min(16 + stage*2, 32)}px ${Math.min(34 + stage*3, 58)}px`;
+    yesBtn.style.boxShadow = `0 ${Math.min(8 + stage*3, 32)}px ${Math.min(18 + stage*5, 48)}px rgba(230, 73, 128, 0.4)`;
+  }
+
+  function sayNo(){
+    if(stage < stages.length - 1){
+      stage++;
+      question.textContent = stages[stage].q;
+      hint.textContent = stages[stage].hint;
+      pulseText();
+      growYes();
+      noBtn.style.transform = `scale(${Math.max(1 - stage*0.08, 0.45)})`;
+      noBtn.style.opacity = Math.max(1 - stage*0.09, 0.35);
+    }
+  }
+
+  function sayYes(){
+    finale.classList.add('show');
+    launchConfetti();
+  }
+
+  function launchConfetti(){
+    const colors = ['#ff8fab','#ffd166','#ff4d6d','#ffffff','#ffc2d1'];
+    for(let i=0;i<80;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = Math.random()*100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.animationDuration = (2.5 + Math.random()*2.5) + 's';
+      c.style.animationDelay = (Math.random()*1.2) + 's';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      finale.appendChild(c);
+      setTimeout(()=> c.remove(), 6000);
+    }
+  }
+</script>
+
+</body>
+</html>
